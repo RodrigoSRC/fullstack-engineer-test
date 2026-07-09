@@ -58,7 +58,7 @@ services:
     environment:
       OLLAMA_HOST: http://ollama:11434
       OLLAMA_MODEL: ${OLLAMA_MODEL}
-    entrypoint: ["/bin/sh", "-lc"]
+    entrypoint: ["/bin/sh", "-c"]
     command: "ollama pull \"$${OLLAMA_MODEL}\""
     restart: "no"
 
