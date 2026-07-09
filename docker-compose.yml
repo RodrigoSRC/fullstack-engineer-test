@@ -51,15 +51,16 @@ services:
       - ollama_data:/root/.ollama
 
   ollama-pull:
-    image: ollama/ollama:latest
+    image: curlimages/curl:latest
     container_name: chat-ollama-pull
     depends_on:
       - ollama
     environment:
-      OLLAMA_HOST: http://ollama:11434
       OLLAMA_MODEL: ${OLLAMA_MODEL}
-    entrypoint: ["/bin/sh", "-c"]
-    command: "ollama pull \"$${OLLAMA_MODEL}\""
+    command:
+      - "/bin/sh"
+      - "-c"
+      - "until curl -sf http://ollama:11434/api/tags > /dev/null; do echo 'Waiting for Ollama...'; sleep 2; done && echo \"Pulling $$OLLAMA_MODEL...\" && curl -s -X POST http://ollama:11434/api/pull -H 'Content-Type: application/json' -d \"{\\\"name\\\":\\\"$$OLLAMA_MODEL\\\"}\" --no-buffer"
     restart: "no"
 
 volumes:
